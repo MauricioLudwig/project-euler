@@ -1,2 +1,4 @@
-README.md
-tsconfig.json
+pnpm-lock.yaml
+coverage/
+dist/
+src/input/files/

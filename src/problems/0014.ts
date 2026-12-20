@@ -1,4 +1,4 @@
-import { success, end } from "../utils/logger";
+import { success, end } from '../utils/logger';
 
 export default (): void => {
   let maxSequence = 0;

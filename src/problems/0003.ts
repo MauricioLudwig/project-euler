@@ -25,7 +25,7 @@ export default (): void => {
     primeNumbers.push(divide);
   }
 
-  const [largestFactor] = primeNumbers.sort((a, b): number => b - a);
+  const [largestFactor = 0] = primeNumbers.sort((a, b): number => b - a);
 
   success(`Answer: ${largestFactor}`);
   end();

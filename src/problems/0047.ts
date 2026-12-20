@@ -1,5 +1,5 @@
-import { success } from "../utils/logger";
-import { getPrimeFactorization } from "../utils/math";
+import { success } from '../utils/logger';
+import { getPrimeFactorization } from '../utils/math';
 
 export default (): void => {
   let n = 2;
@@ -27,5 +27,5 @@ export default (): void => {
     n++;
   }
 
-  success(`Answer: ${ls[0]}`);
+  success(`Answer: ${ls[0] ?? 0}`);
 };

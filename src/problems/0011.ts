@@ -10,8 +10,13 @@ export default (): void => {
   let maxSum = 0;
 
   for (let i = 0; i < input.length; i++) {
-    for (let y = 0; y < input[i].length; y++) {
-      const origin = input[i][y];
+    const row = input[i];
+    if (!row) {
+      continue;
+    }
+
+    for (let y = 0; y < row.length; y++) {
+      const origin = row[y] ?? 0;
 
       const allSum = [
         range.reduce(
@@ -45,10 +50,10 @@ export default (): void => {
         range.reduce(
           (acc, curr): number => acc * getNum(i - curr, y + curr, input),
           origin
-        ),
+        )
       ];
 
-      const [sum] = allSum.sort((a, b) => b - a);
+      const [sum = 0] = allSum.sort((a, b) => b - a);
       if (sum > maxSum) {
         maxSum = sum;
       }
@@ -60,9 +65,10 @@ export default (): void => {
 };
 
 const getNum = (i: number, y: number, input: number[][]): number => {
-  if (!input[i]) {
+  const row = input[i];
+  if (!row) {
     return 0;
   }
 
-  return input[i][y] ?? 0;
+  return row[y] ?? 0;
 };

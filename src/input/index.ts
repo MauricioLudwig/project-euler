@@ -1,15 +1,16 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const INPUT_DIR = path.resolve(import.meta.dirname, 'files');
 
 const getFilePath = (filePath: string): string =>
-  path.resolve(`./src/input/files/${filePath}`);
+  path.resolve(INPUT_DIR, filePath);
 
 export const getAsSingleLine = (filePath: string): string =>
-  fs.readFileSync(getFilePath(filePath)).toString();
+  fs.readFileSync(getFilePath(filePath), 'utf8');
 
 export const getAsArray = (filePath: string): string[] =>
   fs
-    .readFileSync(getFilePath(filePath))
-    .toString()
+    .readFileSync(getFilePath(filePath), 'utf8')
     .split('\n')
-    .map((o): string => o.replace('\r', ''));
+    .map((line) => line.replace('\r', ''));

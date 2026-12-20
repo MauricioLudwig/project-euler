@@ -1,10 +1,12 @@
-import { primary } from "./utils/logger";
-import problem from "./problems/0047";
+import problem from './problems/0047';
+import { primary } from './utils/logger';
 
-primary("app.ts is running!");
+type ProblemRunner = () => void | Promise<void>;
 
-(async () => {
-  await problem();
-})();
+const runProblem: ProblemRunner = problem;
 
-primary("app.ts finished execution!");
+primary('app.ts is running!');
+
+await runProblem();
+
+primary('app.ts finished execution!');

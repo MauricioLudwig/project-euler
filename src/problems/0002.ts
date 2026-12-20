@@ -5,7 +5,7 @@ export default (): void => {
   const sequence: number[] = [1, 1];
 
   while (true) {
-    const [arg1, arg2] = sequence;
+    const [arg1 = 0, arg2 = 0] = sequence;
     const arg3 = arg1 + arg2;
 
     if (arg3 >= maxNum) {

@@ -1,0 +1,2 @@
+* text=auto eol=lf
+src/input/files/*.txt -text -eol

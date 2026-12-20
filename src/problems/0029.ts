@@ -1,6 +1,6 @@
 import { success } from '../utils/logger';
 
-export default async (): Promise<void> => {
+export default (): void => {
   const combinations: number[] = [];
   const min = 2;
   const max = 100;

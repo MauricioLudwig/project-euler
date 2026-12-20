@@ -1,34 +1,53 @@
 {
   "name": "project-euler",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Solutions to Project Euler challenges in TypeScript.",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": ">=26.0.0"
+  },
   "scripts": {
-    "start": "ts-node ./src/app.ts",
-    "dev": "ts-node-dev --respawn ./src/app.ts",
-    "test": "jest --watch"
+    "start": "tsx src/app.ts",
+    "dev": "tsx watch src/app.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MauricioLudwig/project-euler.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "project-euler",
+    "typescript",
+    "mathematics",
+    "algorithms"
+  ],
+  "author": "Mauricio Ludwig",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/MauricioLudwig/project-euler/issues"
   },
   "homepage": "https://github.com/MauricioLudwig/project-euler#readme",
   "devDependencies": {
-    "@types/jest": "^26.0.10",
-    "@types/node": "^14.0.25",
-    "jest": "^26.4.2",
-    "ts-jest": "^26.3.0",
-    "ts-node": "^8.10.2",
-    "ts-node-dev": "^1.0.0-pre.54",
-    "typescript": "^3.9.7"
-  },
-  "dependencies": {
-    "chalk": "^4.1.0"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   }
 }

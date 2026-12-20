@@ -4,7 +4,7 @@ import { success, end } from '../utils/logger';
 export default (): void => {
   const input = getAsArray('0013.txt');
 
-  const sum = input.reduce((acc, curr): number => acc + parseInt(curr), 0);
+  const sum = input.reduce((acc, curr): number => acc + parseInt(curr, 10), 0);
   let partSum = sum;
 
   while (true) {

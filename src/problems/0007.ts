@@ -17,6 +17,6 @@ export default (): void => {
     n++;
   }
 
-  success(`Answer: ${primeNumbers.pop()}`);
+  success(`Answer: ${primeNumbers.pop() ?? 0}`);
   end();
 };

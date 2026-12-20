@@ -1,4 +1,4 @@
-import { success, end } from "../utils/logger";
+import { success, end } from '../utils/logger';
 
 export default (): void => {
   const sequence = [[1], [1]];
@@ -6,7 +6,7 @@ export default (): void => {
 
   while (true) {
     index++;
-    const [n1, n2] = sequence;
+    const [n1 = [], n2 = []] = sequence;
     const nextSequence = addNumbersArrays(n1, n2);
     sequence.push(Array.from(nextSequence));
     sequence.shift();
@@ -32,7 +32,7 @@ export const addNumbersArrays: addNumbersArraysFn = (n1, n2) => {
 
   for (let i = 0; i < maxLen; i++) {
     const num = (numArr1[i] ?? 0) + (numArr2[i] ?? 0) + rest;
-    const [d1, d2 = 0] = num.toString().split("").map(Number).reverse();
+    const [d1 = 0, d2 = 0] = num.toString().split('').map(Number).reverse();
     numArr3.push(d1);
     rest = d2;
   }

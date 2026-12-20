@@ -8,7 +8,7 @@ export default (): void => {
   for (let i = 1; i < 1000; i++) {
     digits.forEach((o, index): void => {
       const num = o * base + rest;
-      const [n1, n2 = 0] = getDigits(num);
+      const [n1 = 0, n2 = 0] = getDigits(num);
       rest = n2;
       digits[index] = n1;
     });

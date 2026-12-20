@@ -14,7 +14,7 @@ export default (): void => {
     }
   }
 
-  const [largestPalindrome] = palindromes.sort((a, b): number => b - a);
+  const [largestPalindrome = 0] = palindromes.sort((a, b): number => b - a);
   success(`Answer: ${largestPalindrome}`);
   end();
 };

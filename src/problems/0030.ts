@@ -1,4 +1,4 @@
-import { success, end } from "../utils/logger";
+import { success, end } from '../utils/logger';
 
 export default (): void => {
   const exponent = 5;
@@ -7,7 +7,7 @@ export default (): void => {
   for (let i = 2; i < 1e6; i++) {
     const sum = i
       .toString()
-      .split("")
+      .split('')
       .map(Number)
       .reduce((acc, curr): number => acc + Math.pow(curr, exponent), 0);
 

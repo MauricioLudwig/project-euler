@@ -1,4 +1,4 @@
-import { success, end } from "../utils/logger";
+import { success, end } from '../utils/logger';
 
 export default (): void => {
   let factorialIndex = 100;
@@ -19,15 +19,16 @@ type multiplyNumbersArrayFn = (digits: number[], n: number) => number[];
 export const multiplyNumbersArray: multiplyNumbersArrayFn = (digits, n) => {
   const newArr: number[] = [];
   const digits1 = Array.from(digits).reverse();
-  const numArr = n.toString().split("").map(Number).reverse();
+  const numArr = n.toString().split('').map(Number).reverse();
 
   for (let i = 0; i < numArr.length; i++) {
     let rest = 0;
 
     for (let y = 0; y < digits1.length; y++) {
       const index = i + y;
-      const d = digits1[y] * numArr[i] + (newArr[index] ?? 0) + rest;
-      const [d1, d2 = 0] = d.toString().split("").map(Number).reverse();
+      const d =
+        (digits1[y] ?? 0) * (numArr[i] ?? 0) + (newArr[index] ?? 0) + rest;
+      const [d1 = 0, d2 = 0] = d.toString().split('').map(Number).reverse();
       rest = d2;
       if (newArr[index] === undefined) {
         newArr.push(d1);
